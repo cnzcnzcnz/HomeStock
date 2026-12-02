@@ -199,7 +199,7 @@ export interface Household {
 
 ### 4.2 Navigation Bar (`src/components/Navbar.tsx`)
 - **Sticky Header**: `sticky top-0 z-30 bg-stone-900 text-stone-100 border-b border-stone-800`, height `h-14 sm:h-16`.
-- **Brand Zone**: Sparkles badge + `Stoku!` + `{totalItemsCount}` pill + `Cloud` (emerald, with pulsing `...` when `isSyncing`) or `Offline` status.
+- **Brand Zone**: Custom Stoku! rounded-square logo (`/logo.png`, `w-8 h-8 sm:w-9 sm:h-9`) + `Stoku!` + `{totalItemsCount}` pill + `Cloud` (emerald, with pulsing `...` when `isSyncing`) or `Offline` status.
 - **Desktop Nav (`hidden lg:flex`)**: 4 view buttons (`Grid View`, `Items Table`, `Shopping List` with rose count pill when `shoppingCount > 0`, `History & Receipts` with amber count pill when `receiptsCount > 0`).
 - **Right Action Controls (`space-x-1 sm:space-x-2 shrink-0`)**:
   - **Scan Receipt** (`aria-label="Scan Receipt with OpenAI Vision"`): Amber gradient button; icon-only on `< sm`, `"Scan Receipt"` on `sm+`.
@@ -409,6 +409,7 @@ export interface Household {
 ├── .env.example                  # Documented VITE_OPENAI_API_KEY & VITE_FIREBASE_* vars
 ├── vite.config.ts                # React + Tailwind v4 plugins, '@' alias, DISABLE_HMR support
 ├── wrangler.jsonc                # Cloudflare Workers Static Assets config (./dist + SPA fallback)
+├── public/                       # Static logo & favicon assets (logo.png, favicon.png, favicon-512.png, apple-touch-icon.png)
 └── src/
     ├── App.tsx                   # Root state, Auth/Firestore listeners, modals, toast, footer
     ├── index.css                 # @import "tailwindcss";
@@ -470,6 +471,13 @@ export interface Household {
 ---
 
 ## 10. Detailed Changelog
+
+### [2026-12-01] — Custom Web Brand Logo, Favicons & Social Preview Assets
+- **Files:** `public/logo.png`, `public/favicon.png`, `public/favicon-512.png`, `public/apple-touch-icon.png`, `index.html`, `src/components/Navbar.tsx`, `src/App.tsx`, `DESIGN_SPEC.md`
+- **Details:**
+  - Cropped the user-supplied Stoku! icon (`/public/assets/aistudio/Gemini_Generated_Image_86btma86btma86bt_db5b1681.jpg`) into transparent-corner square PNGs (`public/logo.png`, `public/favicon.png`, `public/favicon-512.png`) and opaque `public/apple-touch-icon.png`.
+  - Linked favicon, `apple-touch-icon`, `theme-color` (`#1C1917`), and OpenGraph/Twitter image metadata in `index.html`.
+  - Replaced the placeholder `Sparkles` badge in `Navbar.tsx` and added a compact brand emblem to the `App.tsx` footer using `/logo.png`.
 
 ### [2026-12-01] — Cloudflare Workers Static Assets Deployment Config (`wrangler.jsonc`)
 - **Files:** `wrangler.jsonc`, `.gitignore`, `README.md`, `DESIGN_SPEC.md`

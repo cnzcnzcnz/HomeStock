@@ -3,7 +3,6 @@ import {
   Table2,
   ShoppingBag,
   Plus,
-  Sparkles,
   RefreshCw,
   LogOut,
   Cloud,
@@ -56,9 +55,11 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex items-center justify-between h-14 sm:h-16 gap-2">
           {/* Logo & App Title */}
           <div className="flex items-center space-x-2 sm:space-x-3 shrink-0">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shadow-inner">
-              <Sparkles className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-amber-400" />
-            </div>
+            <img
+              src="/logo.png"
+              alt="Stoku! logo"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-amber-500/35 object-cover shadow-inner shrink-0"
+            />
             <div>
               <div className="flex items-center space-x-1.5">
                 <span className="font-bold text-sm sm:text-base lg:text-lg tracking-tight text-white font-sans">

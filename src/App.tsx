@@ -902,6 +902,11 @@ export default function App() {
       <footer className="bg-white border-t border-stone-200 py-6 text-center text-xs text-stone-500">
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
           <div className="flex items-center space-x-2">
+            <img
+              src="/logo.png"
+              alt="Stoku! logo"
+              className="w-5 h-5 rounded-md object-cover shrink-0"
+            />
             <span>Stoku! • Household Inventory & Receipt Management</span>
             {household && (
               <span className="hidden sm:inline-flex items-center text-amber-600 font-medium">
