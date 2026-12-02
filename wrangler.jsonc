@@ -1,0 +1,9 @@
+{
+  // Matches Cloudflare Workers project name and serves Vite's static output (`./dist`)
+  "name": "homestock",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

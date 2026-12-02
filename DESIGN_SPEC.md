@@ -2,7 +2,7 @@
 
 **Document Status:** Living Specification (Source of Truth)  
 **Product Name:** Stoku! — Household Inventory & Shopping Manager  
-**Last Updated:** 2026-11-26  
+**Last Updated:** 2026-12-01  
 **Tech Stack:** React 19, TypeScript, Vite 8, Tailwind CSS v4, Firebase Auth & Firestore (`firebase` v9), OpenAI SDK (`openai` v7), Lucide React  
 
 > **Maintenance Rule for Future Changes:**  
@@ -408,6 +408,7 @@ export interface Household {
 ├── firebase-blueprint.json       # Firestore entity schema blueprint
 ├── .env.example                  # Documented VITE_OPENAI_API_KEY & VITE_FIREBASE_* vars
 ├── vite.config.ts                # React + Tailwind v4 plugins, '@' alias, DISABLE_HMR support
+├── wrangler.jsonc                # Cloudflare Workers Static Assets config (./dist + SPA fallback)
 └── src/
     ├── App.tsx                   # Root state, Auth/Firestore listeners, modals, toast, footer
     ├── index.css                 # @import "tailwindcss";
@@ -469,6 +470,12 @@ export interface Household {
 ---
 
 ## 10. Detailed Changelog
+
+### [2026-12-01] — Cloudflare Workers Static Assets Deployment Config (`wrangler.jsonc`)
+- **Files:** `wrangler.jsonc`, `.gitignore`, `README.md`, `DESIGN_SPEC.md`
+- **Details:**
+  - Added `/wrangler.jsonc` configured with `"name": "homestock"`, `"compatibility_date": "2026-12-01"`, and `"assets": { "directory": "./dist", "not_found_handling": "single-page-application" }` so Cloudflare Workers Builds (`npm run build` + `npx wrangler deploy` + `npx wrangler preview`) deploys Vite's static bundle without needing a custom Worker entrypoint script.
+  - Added `.wrangler/` to `.gitignore` and documented Cloudflare Workers deployment variables (`NODE_VERSION`, `VITE_FIREBASE_*`, Authorized Domains) in `README.md` and `DESIGN_SPEC.md`.
 
 ### [2026-11-26] — End-User `README.md` Documentation
 - **Files:** `README.md`, `DESIGN_SPEC.md`

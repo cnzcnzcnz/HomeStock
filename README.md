@@ -82,6 +82,21 @@ To enable Google Sign-In and shared Firestore synchronization across devices:
 
 ---
 
+## Deploying to Cloudflare (Workers / Pages)
+
+The repository includes `wrangler.jsonc` configured for **Cloudflare Workers Static Assets** (`./dist` with SPA `index.html` fallback), so Cloudflare's default Git integration works out of the box:
+
+- **Project name:** `homestock` (matches `wrangler.jsonc`)
+- **Build command:** `npm run build`
+- **Deploy command:** `npx wrangler deploy`
+- **Preview command:** `npx wrangler preview`
+- **Environment variables:**
+  - Set `NODE_VERSION = 22` (or `20`).
+  - If using Google Login & Cloud Firestore sync, add your `VITE_FIREBASE_*` build variables in Cloudflare's environment variable settings, and add your deployed `*.workers.dev` (or custom) domain to **Firebase Console → Authentication → Settings → Authorized domains**.
+  - Leave `VITE_OPENAI_API_KEY` unset on public deployments so the key is not bundled into browser JavaScript (users can enter their own key inside **Scan Receipt → Model & Key**).
+
+---
+
 ## Useful Commands
 
 | Command | Description |
